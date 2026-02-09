@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Alur Produksi - Perencanaan &amp; Desain</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        .gantt-scroll::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        .gantt-scroll::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        .gantt-scroll::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 4px;
+        }
+        .gantt-scroll::-webkit-scrollbar-thumb:hover {
+            background: #4b5563;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-hidden">
+    <div class="flex h-screen w-full overflow-hidden">
+        <!-- Sidebar -->
+        <div class="w-64 bg-[#111418] border-r border-[#283039] flex-shrink-0 flex flex-col h-full">
+            <div class="p-4">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="bg-center bg-no-repeat bg-cover rounded-full h-10 w-10 border border-[#3b4754]" data-alt="Profile picture of the production manager" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBMKgruVxdJo0IGMYDBZVsNNZtPut6fpX4JuWGI_vzcZ24BIHojSx0ZdkPiCIvTOPrImLoa8sWR8bNgisMWEH4-6tiXrZy78oP-R4asthdqlk0lBOmqCkeIhqkPimmUYvK3cOekUSS6HqxfTUQTzBvTUK2Gf02PLUlDiQpaB3myK6UwS0EBUt9amT4cd989HEU_ZrtWzI1Rr3qwFXwcyoSwzpT5EI9ZgaiiYhS8R9s2VBHXfe8bh4i1MnYxR-wAg5GpwaEAWkZskw");'></div>
+                    <div class="flex flex-col">
+                        <h1 class="text-white text-sm font-semibold leading-tight">Pudak Servo</h1>
+                        <p class="text-[#9dabb9] text-xs font-normal">Manajer Produksi</p>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col gap-2">
+                    <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2 text-[#9dabb9] hover:bg-[#283039] hover:text-white rounded-lg cursor-pointer transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">dashboard</span>
+                        <p class="text-sm font-medium">Beranda</p>
+                    </a>
+                    
+                    <a href="production.html" class="flex items-center gap-3 px-3 py-2 bg-[#137fec]/20 text-white rounded-lg cursor-pointer">
+                        <span class="material-symbols-outlined text-[20px] text-primary">factory</span>
+                        <p class="text-sm font-medium text-primary">Produksi</p>
+                    </a>
+                    
+                    <a href="kualitas.html" class="flex items-center gap-3 px-3 py-2 text-[#9dabb9] hover:bg-[#283039] hover:text-white rounded-lg cursor-pointer transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">fact_check</span>
+                        <p class="text-sm font-medium">Kontrol Kualitas</p>
+                    </a>
+                    
+                    <a href="penjualan.html" class="flex items-center gap-3 px-3 py-2 text-[#9dabb9] hover:bg-[#283039] hover:text-white rounded-lg cursor-pointer transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+                        <p class="text-sm font-medium">Penjualan</p>
+                    </a>
+                    
+                    <a href="pemeliharaan.html" class="flex items-center gap-3 px-3 py-2 text-[#9dabb9] hover:bg-[#283039] hover:text-white rounded-lg cursor-pointer transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">build</span>
+                        <p class="text-sm font-medium">Pemeliharaan</p>
+                    </a>
+                    
+                    <a href="pengguna.html" class="flex items-center gap-3 px-3 py-2 text-[#9dabb9] hover:bg-[#283039] hover:text-white rounded-lg cursor-pointer transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">group</span>
+                        <p class="text-sm font-medium">Pengguna</p>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-auto p-4 border-t border-[#283039]">
+                <div class="flex flex-col gap-2">
+                    <a href="pengaturan.html" class="flex items-center gap-3 px-3 py-2 text-[#9dabb9] hover:bg-[#283039] hover:text-white rounded-lg cursor-pointer transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">settings</span>
+                        <p class="text-sm font-medium">Pengaturan</p>
+                    </a>
+                    
+                    <div class="flex items-center gap-3 px-3 py-2 text-[#9dabb9] hover:bg-[#283039] hover:text-white rounded-lg cursor-pointer transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">logout</span>
+                        <p class="text-sm font-medium">Keluar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col h-full overflow-hidden bg-background-light dark:bg-[#101922]">
+            <!-- Header -->
+            <div class="border-b border-[#283039] bg-[#111418] p-6 flex-shrink-0 z-10">
+                <div class="flex flex-col gap-4">
+                    <div class="flex items-center gap-2 text-sm">
+                        <a class="text-[#9dabb9] hover:text-white transition-colors" href="#">Proyek</a>
+                        <span class="text-[#9dabb9]">/</span>
+                        <a class="text-[#9dabb9] hover:text-white transition-colors" href="#">Pudak Servo Trainer</a>
+                        <span class="text-[#9dabb9]">/</span>
+                        <span class="text-primary font-medium">Perencanaan</span>
+                    </div>
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <h2 class="text-white text-3xl font-bold tracking-tight mb-1">Perencanaan Produksi: Batch #402</h2>
+                            <p class="text-[#9dabb9] text-sm">Siklus 103-hari • <span class="text-primary font-medium">Fase: Desain Sirkuit Elektrik</span></p>
+                        </div>
+                        <div class="flex gap-3">
+                            <button class="flex items-center gap-2 px-4 py-2 rounded-lg border border-[#3b4754] text-white hover:bg-[#283039] transition-colors text-sm font-medium">
+                                <span class="material-symbols-outlined text-[18px]">filter_list</span>
+                                Filter
+                            </button>
+                            <button class="flex items-center gap-2 px-4 py-2 rounded-lg border border-[#3b4754] text-white hover:bg-[#283039] transition-colors text-sm font-medium">
+                                <span class="material-symbols-outlined text-[18px]">download</span>
+                                Ekspor Timeline
+                            </button>
+                            <button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-white hover:bg-blue-600 transition-colors text-sm font-medium shadow-lg shadow-blue-500/20">
+                                <span class="material-symbols-outlined text-[18px]">add</span>
+                                Tambah Fase
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stats -->
+            <div class="grid grid-cols-4 gap-4 px-6 py-4 bg-[#111418]/50 border-b border-[#283039] flex-shrink-0">
+                <div class="flex flex-col">
+                    <span class="text-[#9dabb9] text-xs uppercase tracking-wider font-medium">Total Durasi</span>
+                    <span class="text-white text-xl font-bold">103 Hari</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-[#9dabb9] text-xs uppercase tracking-wider font-medium">Tanggal Mulai</span>
+                    <span class="text-white text-xl font-bold">15 Jan 2024</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-[#9dabb9] text-xs uppercase tracking-wider font-medium">Tanggal Selesai</span>
+                    <span class="text-white text-xl font-bold">28 Apr 2024</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-[#9dabb9] text-xs uppercase tracking-wider font-medium">Progres Keseluruhan</span>
+                    <div class="flex items-center gap-2">
+                        <span class="text-white text-xl font-bold">24%</span>
+                        <span class="text-[#0bda5b] text-sm font-medium bg-[#0bda5b]/10 px-1.5 py-0.5 rounded">+2% vs rencana</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gantt Chart -->
+            <div class="flex-1 overflow-hidden flex flex-col relative">
+                <!-- Gantt Header -->
+                <div class="flex border-b border-[#283039] bg-[#111418] sticky top-0 z-20">
+                    <div class="w-[300px] flex-shrink-0 border-r border-[#283039] p-4 flex items-center justify-between">
+                        <span class="text-[#9dabb9] font-medium text-sm">Nama Tugas</span>
+                        <div class="flex gap-1 bg-[#283039] rounded p-0.5">
+                            <button class="p-1 rounded bg-[#3b4754] text-white"><span class="material-symbols-outlined text-[16px]">calendar_view_day</span></button>
+                            <button class="p-1 rounded text-[#9dabb9] hover:text-white"><span class="material-symbols-outlined text-[16px]">calendar_view_week</span></button>
+                        </div>
+                    </div>
+                    <div class="flex-1 flex overflow-hidden">
+                        <div class="flex-1 flex text-xs text-[#9dabb9] font-medium">
+                            <div class="flex-1 border-r border-[#283039] p-2 flex flex-col items-center justify-center bg-[#161b22]">15 Jan - 31 Jan</div>
+                            <div class="flex-1 border-r border-[#283039] p-2 flex flex-col items-center justify-center bg-[#161b22] text-white">1 Feb - 15 Feb</div>
+                            <div class="flex-1 border-r border-[#283039] p-2 flex flex-col items-center justify-center bg-[#161b22]">16 Feb - 28 Feb</div>
+                            <div class="flex-1 border-r border-[#283039] p-2 flex flex-col items-center justify-center bg-[#161b22]">1 Mar - 15 Mar</div>
+                            <div class="flex-1 border-r border-[#283039] p-2 flex flex-col items-center justify-center bg-[#161b22]">16 Mar - 31 Mar</div>
+                            <div class="flex-1 border-r border-[#283039] p-2 flex flex-col items-center justify-center bg-[#161b22]">1 Apr - 15 Apr</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gantt Rows -->
+                <div class="flex-1 overflow-y-auto overflow-x-hidden gantt-scroll bg-[#111418]">
+                    <!-- Task 1 -->
+                    <div class="flex border-b border-[#283039]/50 hover:bg-[#161b22] transition-colors group">
+                        <div class="w-[300px] flex-shrink-0 border-r border-[#283039] p-4 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-[#0bda5b]">check_circle</span>
+                                <div>
+                                    <p class="text-white text-sm font-medium">Konseptualisasi</p>
+                                    <p class="text-[#9dabb9] text-xs">Selesai</p>
+                                </div>
+                            </div>
+                            <div class="opacity-0 group-hover:opacity-100 transition-opacity">
+                                <span class="material-symbols-outlined text-[#9dabb9] text-[18px] cursor-pointer">more_vert</span>
+                            </div>
+                        </div>
+                        <div class="flex-1 relative py-5 px-2">
+                            <div class="absolute inset-0 flex pointer-events-none">
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                            </div>
+                            <div class="h-6 rounded bg-[#0bda5b]/20 border border-[#0bda5b] w-[16%] ml-0 relative flex items-center shadow-sm">
+                                <div class="h-full bg-[#0bda5b] w-full opacity-30 absolute rounded"></div>
+                                <span class="text-[#0bda5b] text-xs font-medium ml-2 relative z-10">Selesai</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Task 2 -->
+                    <div class="flex border-b border-[#283039]/50 bg-[#137fec]/5 hover:bg-[#137fec]/10 transition-colors group relative">
+                        <div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+                        <div class="w-[300px] flex-shrink-0 border-r border-[#283039] p-4 flex items-center justify-between pl-5">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-primary/20 p-1.5 rounded text-primary">
+                                    <span class="material-symbols-outlined text-[18px]">memory</span>
+                                </div>
+                                <div>
+                                    <p class="text-white text-sm font-bold">Desain Sirkuit Elektrik</p>
+                                    <p class="text-primary text-xs font-medium">Fase Aktif • Tenggat 28 Feb</p>
+                                </div>
+                            </div>
+                            <div class="opacity-0 group-hover:opacity-100 transition-opacity">
+                                <span class="material-symbols-outlined text-[#9dabb9] text-[18px] cursor-pointer">edit</span>
+                            </div>
+                        </div>
+                        <div class="flex-1 relative py-5 px-2">
+                            <div class="absolute inset-0 flex pointer-events-none">
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30 bg-primary/5"></div> 
+                                <div class="flex-1 border-r border-[#283039]/30 bg-primary/5"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                            </div>
+                            <div class="h-8 rounded bg-primary shadow-[0_0_15px_rgba(19,127,236,0.4)] w-[28%] ml-[16%] relative flex items-center justify-between px-3 z-10">
+                                <span class="text-white text-xs font-bold">Sedang Berjalan</span>
+                                <div class="flex -space-x-2">
+                                    <img alt="" class="w-5 h-5 rounded-full border border-primary" data-alt="Team member portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAadh0OWNEKxjMOrc-3scB9AgAIWl7X--Nx9n3LH2pGq_coGYc0TGpJx-gbxiDQC722CfJ4QsPouT1QQpX_11HzCTOBlHrhvsV06_7hJyw_5FObkJFqsg_0i_iQxlKf-585TJqf6qBfvXJKHruJ67qFzAb1gObuQyrYPwkLp__vvZXOJs_Ck49i4G0M56bNkMm9lQwczAFxssoRLsMygBmzgq6xQGtfvo1pi1CwXze-4B-033VTdG19Q30jeYnYlxFyf-mAZI3O4g"/>
+                                    <img alt="" class="w-5 h-5 rounded-full border border-primary" data-alt="Team member portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCemFikMWNeBtR3Hqx4TK3x5iipfkcdGuGSRqfR4JHulECFwpamB31EyT8HJ2aUpTQc_zbQJiRe9k8vPDlvQrO4GeMaO0Xs96KEE15sw3YI1dQC8z3RfPZhkhcnuxi4rK2XdC_hchrL-NaBx0Cd29EHj6PmcftFzv_zIV7jykgOWItPaf52Q_fORyG5OrA7mlB7mWZo6jbdTUH_avwJPbdUyoX_AeHCcD7RH0Vxp-DpR1EW4Mhf3VQe-i184ygay2GLdY6voj1KaQ"/>
+                                </div>
+                            </div>
+                            <div class="absolute top-0 bottom-0 left-[25%] w-px border-l-2 border-dashed border-white z-20 flex flex-col items-center">
+                                <div class="bg-white text-black text-[10px] font-bold px-1 py-0.5 rounded-sm mt-1">HARI INI</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Task 3 -->
+                    <div class="flex border-b border-[#283039]/50 hover:bg-[#161b22] transition-colors group">
+                        <div class="w-[300px] flex-shrink-0 border-r border-[#283039] p-4 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-purple-500/20 p-1.5 rounded text-purple-400">
+                                    <span class="material-symbols-outlined text-[18px]">grid_4x4</span>
+                                </div>
+                                <div>
+                                    <p class="text-white text-sm font-medium">Tata Letak PCB</p>
+                                    <div class="flex items-center gap-2">
+                                        <span class="bg-purple-500/20 text-purple-300 text-[10px] px-1.5 rounded">Menunggu</span>
+                                        <span class="text-[#9dabb9] text-xs">1 Mar - 15 Mar</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="opacity-0 group-hover:opacity-100 transition-opacity">
+                                <span class="material-symbols-outlined text-[#9dabb9] text-[18px] cursor-pointer">more_vert</span>
+                            </div>
+                        </div>
+                        <div class="flex-1 relative py-5 px-2">
+                            <div class="absolute inset-0 flex pointer-events-none">
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                            </div>
+                            <div class="h-6 rounded bg-[#283039] border border-purple-500/30 w-[16%] ml-[50%] relative flex items-center group-hover:bg-[#374151] transition-colors">
+                                <div class="h-full bg-purple-500 w-0 opacity-20 absolute rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Task 4 -->
+                    <div class="flex border-b border-[#283039]/50 hover:bg-[#161b22] transition-colors group">
+                        <div class="w-[300px] flex-shrink-0 border-r border-[#283039] p-4 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-orange-500/20 p-1.5 rounded text-orange-400">
+                                    <span class="material-symbols-outlined text-[18px]">code</span>
+                                </div>
+                                <div>
+                                    <p class="text-white text-sm font-medium">Pengembangan Firmware</p>
+                                    <div class="flex items-center gap-2">
+                                        <span class="bg-orange-500/20 text-orange-300 text-[10px] px-1.5 rounded">Dalam Proses</span>
+                                        <span class="text-[#9dabb9] text-xs">Mulai 10 Feb</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="opacity-0 group-hover:opacity-100 transition-opacity">
+                                <span class="material-symbols-outlined text-[#9dabb9] text-[18px] cursor-pointer">more_vert</span>
+                            </div>
+                        </div>
+                        <div class="flex-1 relative py-5 px-2">
+                            <div class="absolute inset-0 flex pointer-events-none">
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                            </div>
+                            <div class="h-6 rounded bg-orange-500/20 border border-orange-500/50 w-[40%] ml-[28%] relative flex items-center">
+                                <div class="h-full bg-orange-500 w-[20%] opacity-50 absolute rounded-l"></div> 
+                                <span class="text-orange-200 text-xs font-medium ml-2 relative z-10 drop-shadow-md">Driver Tingkat Rendah</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Task 5 -->
+                    <div class="flex border-b border-[#283039]/50 hover:bg-[#161b22] transition-colors group">
+                        <div class="w-[300px] flex-shrink-0 border-r border-[#283039] p-4 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-[#3b4754] p-1.5 rounded text-[#9dabb9]">
+                                    <span class="material-symbols-outlined text-[18px]">build</span>
+                                </div>
+                                <div>
+                                    <p class="text-[#9dabb9] text-sm font-medium">Perakitan Mekanik</p>
+                                    <p class="text-[#5c6b7f] text-xs">Terkunci • Bergantung: Tata Letak PCB</p>
+                                </div>
+                            </div>
+                            <div class="opacity-0 group-hover:opacity-100 transition-opacity">
+                                <span class="material-symbols-outlined text-[#9dabb9] text-[18px] cursor-pointer">lock</span>
+                            </div>
+                        </div>
+                        <div class="flex-1 relative py-5 px-2">
+                            <div class="absolute inset-0 flex pointer-events-none">
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                            </div>
+                            <div class="h-6 rounded bg-[#283039]/50 border border-[#3b4754] border-dashed w-[30%] ml-[66%] relative flex items-center">
+                                <span class="text-[#5c6b7f] text-xs ml-2 italic">Dijadwalkan</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Task 6 -->
+                    <div class="flex border-b border-[#283039]/50 hover:bg-[#161b22] transition-colors group">
+                        <div class="w-[300px] flex-shrink-0 border-r border-[#283039] p-4 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-[#3b4754] p-1.5 rounded text-[#9dabb9]">
+                                    <span class="material-symbols-outlined text-[18px]">verified</span>
+                                </div>
+                                <div>
+                                    <p class="text-[#9dabb9] text-sm font-medium">Kontrol Kualitas</p>
+                                    <p class="text-[#5c6b7f] text-xs">Terkunci</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex-1 relative py-5 px-2">
+                            <div class="absolute inset-0 flex pointer-events-none">
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                            </div>
+                            <div class="h-6 rounded bg-[#283039]/50 border border-[#3b4754] border-dashed w-[15%] ml-[80%] relative flex items-center">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Task 7 -->
+                    <div class="flex border-b border-[#283039]/50 hover:bg-[#161b22] transition-colors group">
+                        <div class="w-[300px] flex-shrink-0 border-r border-[#283039] p-4 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-[#3b4754] p-1.5 rounded text-[#9dabb9]">
+                                    <span class="material-symbols-outlined text-[18px]">inventory_2</span>
+                                </div>
+                                <div>
+                                    <p class="text-[#9dabb9] text-sm font-medium">Pengemasan Akhir</p>
+                                    <p class="text-[#5c6b7f] text-xs">Terkunci</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex-1 relative py-5 px-2">
+                            <div class="absolute inset-0 flex pointer-events-none">
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                                <div class="flex-1 border-r border-[#283039]/30"></div>
+                            </div>
+                            <div class="h-6 rounded bg-[#283039]/50 border border-[#3b4754] border-dashed w-[5%] ml-[95%] relative flex items-center">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

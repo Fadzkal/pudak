@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html class="dark" lang="id">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Jadwal Pemeliharaan - Sidebar Konsisten</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111418;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b4754;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4b5563;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-white font-display overflow-hidden">
+    <div class="flex h-screen w-full flex-row">
+        <!-- Sidebar -->
+        <div class="flex h-full w-[280px] flex-col justify-between bg-[#111418] p-4 border-r border-[#283039] shrink-0 overflow-y-auto">
+            <div class="flex flex-col gap-4">
+                <div class="flex gap-3 items-center mb-4">
+                    <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 bg-primary/20 flex items-center justify-center text-primary" data-alt="Pudak Servo Logo">
+                        <span class="material-symbols-outlined text-[24px]">precision_manufacturing</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <h1 class="text-white text-base font-medium leading-normal">Pudak Servo</h1>
+                        <p class="text-[#9dabb9] text-sm font-normal leading-normal">Portal Teknisi</p>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col gap-2">
+                    <a href="dashboard.html" class="flex items-center gap-3 px-3 py-2 text-[#9dabb9] hover:bg-[#283039] hover:text-white rounded-lg transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-[24px]">home</span>
+                        <p class="text-sm font-medium leading-normal">Beranda</p>
+                    </a>
+                    
+                    <a href="production.html" class="flex items-center gap-3 px-3 py-2 text-[#9dabb9] hover:bg-[#283039] hover:text-white rounded-lg transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-[24px]">factory</span>
+                        <p class="text-sm font-medium leading-normal">Produksi</p>
+                    </a>
+                    
+                    <a href="kualitas.html" class="flex items-center gap-3 px-3 py-2 text-[#9dabb9] hover:bg-[#283039] hover:text-white rounded-lg transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-[24px]">content_copy</span>
+                        <p class="text-sm font-medium leading-normal">Kontrol Kualitas</p>
+                    </a>
+                    
+                    <a href="penjualan.html" class="flex items-center gap-3 px-3 py-2 text-[#9dabb9] hover:bg-[#283039] hover:text-white rounded-lg transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-[24px]">trending_up</span>
+                        <p class="text-sm font-medium leading-normal">Penjualan</p>
+                    </a>
+                    
+                    <a href="pemeliharaan.html" class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-primary">
+                        <span class="material-symbols-outlined text-[24px] fill-1">build</span>
+                        <p class="text-sm font-medium leading-normal">Pemeliharaan</p>
+                    </a>
+                    
+                    <a href="pengguna.html" class="flex items-center gap-3 px-3 py-2 text-[#9dabb9] hover:bg-[#283039] hover:text-white rounded-lg transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-[24px]">group</span>
+                        <p class="text-sm font-medium leading-normal">Pengguna</p>
+                    </a>
+                    
+                    <a href="pengaturan.html" class="flex items-center gap-3 px-3 py-2 text-[#9dabb9] hover:bg-[#283039] hover:text-white rounded-lg transition-colors cursor-pointer">
+                        <span class="material-symbols-outlined text-[24px]">settings</span>
+                        <p class="text-sm font-medium leading-normal">Pengaturan</p>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-auto flex flex-col gap-4">
+                <div class="flex items-center gap-3 px-3 py-2 text-[#9dabb9] hover:bg-[#283039] hover:text-red-400 rounded-lg transition-colors cursor-pointer">
+                    <span class="material-symbols-outlined text-[24px]">logout</span>
+                    <p class="text-sm font-medium leading-normal">Keluar</p>
+                </div>
+                <div class="flex items-center gap-3 px-3 py-2 cursor-pointer text-[#9dabb9] hover:text-white border-t border-[#283039] pt-4">
+                    <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8" data-alt="Technician Profile Picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDcLs78skx1GeVKBv_hK3EkPjQhiCk19EApctQYMgZp7luKb9wZ3-w3wgkluBFTfQnQE0qhJ7PgsqIUsSzYCa64c7TOXqDDptHhYgf2jgDiJkUt1SiaoK2mOvNTKFvyhHpdTu_EqcZf2ZyEsKM1CEuU7SGI5Nm_sZ33CCkWb3FF8zMzo0u2xuGOfSt1eS4xgQ1O-Ga7OnFv3UXiTP9Ph2uPKdNy4p0bpQZWWnPo6-p6hXDY_bOUor980bogilrlUzycDF3EY4dBKQ");'></div>
+                    <div class="flex flex-col">
+                        <p class="text-sm font-medium leading-normal">Alex Morgan</p>
+                        <p class="text-xs font-normal">Teknisi Senior</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col h-full overflow-hidden relative">
+            <div class="flex flex-col gap-4 p-6 pb-2 shrink-0">
+                <div class="flex items-center gap-2 text-[#9dabb9] text-sm font-medium">
+                    <span class="material-symbols-outlined text-[18px]">home</span>
+                    <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                    <a class="hover:text-white" href="pemeliharaan.html">Pemeliharaan</a>
+                    <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                    <span class="text-white">Manajemen Siklus</span>
+                </div>
+                <div class="flex flex-wrap justify-between items-end gap-4">
+                    <div class="flex flex-col gap-1">
+                        <h1 class="text-white text-3xl font-bold leading-tight tracking-tight">Jadwal &amp; Log Pemeliharaan</h1>
+                        <p class="text-[#9dabb9] text-base font-normal">Lacak pemeriksaan rutin dan status kalibrasi sistem untuk unit Servo Trainer.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button class="flex items-center justify-center rounded-lg h-9 px-4 bg-[#283039] text-white text-sm font-medium hover:bg-[#3b4754] transition-colors border border-[#3b4754]">
+                            <span class="material-symbols-outlined text-[18px] mr-2">download</span>
+                            Ekspor Laporan
+                        </button>
+                        <button class="flex items-center justify-center rounded-lg h-9 px-4 bg-[#283039] text-white text-sm font-medium hover:bg-[#3b4754] transition-colors border border-[#3b4754]">
+                            <span class="material-symbols-outlined text-[18px] mr-2">settings</span>
+                            Pengaturan
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto p-6 pt-2">
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="flex flex-col justify-between gap-2 rounded-xl p-5 bg-[#1c242c] border border-primary/40 shadow-[0_0_15px_rgba(19,127,236,0.1)] relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+                            <span class="material-symbols-outlined text-[80px]">today</span>
+                        </div>
+                        <div class="flex items-center justify-between z-10">
+                            <p class="text-[#9dabb9] text-sm font-medium uppercase tracking-wider">Siklus Harian</p>
+                            <span class="bg-primary/20 text-primary text-xs font-bold px-2 py-1 rounded">Aktif</span>
+                        </div>
+                        <div class="z-10 mt-2">
+                            <p class="text-white text-2xl font-bold leading-tight">3 Tugas Tertunda</p>
+                            <p class="text-[#9dabb9] text-sm mt-1">0/5 Selesai Hari Ini</p>
+                        </div>
+                        <div class="w-full bg-[#283039] h-1 mt-3 rounded-full overflow-hidden z-10">
+                            <div class="bg-primary h-full rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col justify-between gap-2 rounded-xl p-5 bg-[#1c242c] border border-[#283039] relative overflow-hidden group hover:border-[#3b4754] transition-colors">
+                        <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity text-white">
+                            <span class="material-symbols-outlined text-[80px]">date_range</span>
+                        </div>
+                        <div class="flex items-center justify-between z-10">
+                            <p class="text-[#9dabb9] text-sm font-medium uppercase tracking-wider">Siklus Mingguan</p>
+                            <span class="bg-orange-500/20 text-orange-400 text-xs font-bold px-2 py-1 rounded">Batas Jumat</span>
+                        </div>
+                        <div class="z-10 mt-2">
+                            <p class="text-white text-2xl font-bold leading-tight">Pelumasan</p>
+                            <p class="text-[#9dabb9] text-sm mt-1">Berikutnya: Unit A-14</p>
+                        </div>
+                        <div class="w-full bg-[#283039] h-1 mt-3 rounded-full overflow-hidden z-10">
+                            <div class="bg-orange-500 h-full rounded-full" style="width: 60%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col justify-between gap-2 rounded-xl p-5 bg-[#1c242c] border border-[#283039] relative overflow-hidden group hover:border-[#3b4754] transition-colors">
+                        <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity text-white">
+                            <span class="material-symbols-outlined text-[80px]">calendar_month</span>
+                        </div>
+                        <div class="flex items-center justify-between z-10">
+                            <p class="text-[#9dabb9] text-sm font-medium uppercase tracking-wider">Siklus Bulanan</p>
+                            <span class="bg-green-500/20 text-green-400 text-xs font-bold px-2 py-1 rounded">Sesuai Jadwal</span>
+                        </div>
+                        <div class="z-10 mt-2">
+                            <p class="text-white text-2xl font-bold leading-tight">Cek Hidrolik</p>
+                            <p class="text-[#9dabb9] text-sm mt-1">3 Hari Tersisa</p>
+                        </div>
+                        <div class="w-full bg-[#283039] h-1 mt-3 rounded-full overflow-hidden z-10">
+                            <div class="bg-green-500 h-full rounded-full" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col justify-between gap-2 rounded-xl p-5 bg-[#1c242c] border border-[#283039] relative overflow-hidden group hover:border-[#3b4754] transition-colors">
+                        <div class="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity text-white">
+                            <span class="material-symbols-outlined text-[80px]">event_repeat</span>
+                        </div>
+                        <div class="flex items-center justify-between z-10">
+                            <p class="text-[#9dabb9] text-sm font-medium uppercase tracking-wider">Siklus Tahunan</p>
+                            <span class="bg-red-500/20 text-red-400 text-xs font-bold px-2 py-1 rounded">Perlu Tindakan</span>
+                        </div>
+                        <div class="z-10 mt-2">
+                            <p class="text-white text-2xl font-bold leading-tight">Kalibrasi Sistem</p>
+                            <p class="text-[#9dabb9] text-sm mt-1">Batas: 15 Okt</p>
+                        </div>
+                        <div class="w-full bg-[#283039] h-1 mt-3 rounded-full overflow-hidden z-10">
+                            <div class="bg-red-500 h-full rounded-full" style="width: 20%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Calendar and Daily Tasks -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[600px]">
+                    <!-- Calendar -->
+                    <div class="lg:col-span-2 bg-[#1c242c] rounded-xl border border-[#283039] flex flex-col overflow-hidden">
+                        <div class="p-4 border-b border-[#283039] flex items-center justify-between">
+                            <h2 class="text-white font-bold text-lg flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">calendar_today</span>
+                                Kalender Pemeliharaan
+                            </h2>
+                            <div class="flex items-center gap-2">
+                                <button class="p-1 hover:bg-[#283039] rounded text-[#9dabb9] hover:text-white">
+                                    <span class="material-symbols-outlined">chevron_left</span>
+                                </button>
+                                <span class="text-white font-medium text-sm">Oktober 2023</span>
+                                <button class="p-1 hover:bg-[#283039] rounded text-[#9dabb9] hover:text-white">
+                                    <span class="material-symbols-outlined">chevron_right</span>
+                                </button>
+                                <button class="ml-2 text-xs font-medium bg-[#283039] text-[#9dabb9] px-2 py-1 rounded hover:text-white">Hari Ini</button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-7 border-b border-[#283039] bg-[#161b22]">
+                            <div class="py-2 text-center text-xs font-medium text-[#9dabb9]">Min</div>
+                            <div class="py-2 text-center text-xs font-medium text-[#9dabb9]">Sen</div>
+                            <div class="py-2 text-center text-xs font-medium text-[#9dabb9]">Sel</div>
+                            <div class="py-2 text-center text-xs font-medium text-[#9dabb9]">Rab</div>
+                            <div class="py-2 text-center text-xs font-medium text-[#9dabb9]">Kam</div>
+                            <div class="py-2 text-center text-xs font-medium text-[#9dabb9]">Jum</div>
+                            <div class="py-2 text-center text-xs font-medium text-[#9dabb9]">Sab</div>
+                        </div>
+                        <div class="grid grid-cols-7 grid-rows-5 flex-1 bg-[#111418]">
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#5c6b7f]">24</div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#5c6b7f]">25</div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#5c6b7f]">26</div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#5c6b7f]">27</div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#5c6b7f]">28</div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#5c6b7f]">29</div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#5c6b7f]">30</div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#9dabb9] relative group hover:bg-[#161b22]">
+                                <span class="text-sm">1</span>
+                            </div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#9dabb9] relative group hover:bg-[#161b22]">
+                                <span class="text-sm">2</span>
+                                <div class="mt-1 text-[10px] leading-tight bg-green-900/40 text-green-300 px-1.5 py-0.5 rounded border border-green-800/50 truncate">Cek Hidrolik</div>
+                            </div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#9dabb9] relative group hover:bg-[#161b22]">
+                                <span class="text-sm">3</span>
+                            </div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#9dabb9] relative group hover:bg-[#161b22]">
+                                <span class="text-sm">4</span>
+                            </div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#9dabb9] relative group hover:bg-[#161b22]">
+                                <span class="text-sm">5</span>
+                                <div class="mt-1 text-[10px] leading-tight bg-orange-900/40 text-orange-300 px-1.5 py-0.5 rounded border border-orange-800/50 truncate">Mgg: Pelumasan</div>
+                            </div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#9dabb9] relative group hover:bg-[#161b22]">
+                                <span class="text-sm">6</span>
+                            </div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#9dabb9] relative group hover:bg-[#161b22]">
+                                <span class="text-sm">7</span>
+                            </div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#9dabb9] relative group hover:bg-[#161b22]">
+                                <span class="text-sm">8</span>
+                            </div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#9dabb9] relative group hover:bg-[#161b22]">
+                                <span class="text-sm">9</span>
+                            </div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#9dabb9] relative group hover:bg-[#161b22] bg-[#1c242c]">
+                                <span class="text-sm font-bold text-white bg-primary rounded-full w-6 h-6 flex items-center justify-center -ml-1 -mt-1">10</span>
+                                <div class="mt-1 text-[10px] leading-tight bg-blue-900/40 text-blue-300 px-1.5 py-0.5 rounded border border-blue-800/50 truncate">Audit Q3</div>
+                            </div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#9dabb9] relative group hover:bg-[#161b22]">
+                                <span class="text-sm">11</span>
+                            </div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#9dabb9] relative group hover:bg-[#161b22]">
+                                <span class="text-sm">12</span>
+                                <div class="mt-1 text-[10px] leading-tight bg-orange-900/40 text-orange-300 px-1.5 py-0.5 rounded border border-orange-800/50 truncate">Mgg: Pelumasan</div>
+                            </div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#9dabb9] relative group hover:bg-[#161b22]">
+                                <span class="text-sm">13</span>
+                            </div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#9dabb9] relative group hover:bg-[#161b22]">
+                                <span class="text-sm">14</span>
+                            </div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#9dabb9] relative group hover:bg-[#161b22]">
+                                <span class="text-sm">15</span>
+                                <div class="mt-1 text-[10px] leading-tight bg-red-900/40 text-red-300 px-1.5 py-0.5 rounded border border-red-800/50 truncate">Kalibrasi Tahunan</div>
+                            </div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#9dabb9]">16</div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#9dabb9]">17</div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#9dabb9]">18</div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#9dabb9]">19</div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#9dabb9]">20</div>
+                            <div class="border-r border-b border-[#283039] p-2 min-h-[80px] text-[#9dabb9]">21</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Daily Tasks -->
+                    <div class="lg:col-span-1 bg-[#1c242c] rounded-xl border border-[#283039] flex flex-col h-full shadow-lg">
+                        <div class="p-5 border-b border-[#283039]">
+                            <div class="flex items-center justify-between mb-2">
+                                <h2 class="text-white font-bold text-lg">Pemeliharaan Harian</h2>
+                                <span class="bg-[#283039] text-[#9dabb9] text-xs font-medium px-2 py-1 rounded">10 Okt 2023</span>
+                            </div>
+                            <p class="text-[#9dabb9] text-sm">Selesaikan checklist sebelum 10:00 WIB.</p>
+                        </div>
+                        <div class="flex-1 overflow-y-auto p-2">
+                            <div class="space-y-1">
+                                <label class="flex items-start gap-3 p-3 hover:bg-[#283039]/50 rounded-lg cursor-pointer group transition-colors select-none">
+                                    <div class="relative flex items-center pt-0.5">
+                                        <input checked="" class="peer h-5 w-5 cursor-pointer appearance-none rounded border border-[#3b4754] bg-[#111418] checked:border-primary checked:bg-primary transition-all" type="checkbox"/>
+                                        <span class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-white opacity-0 peer-checked:opacity-100">
+                                            <span class="material-symbols-outlined text-[16px] font-bold">check</span>
+                                        </span>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span class="text-[#9dabb9] text-sm font-medium line-through decoration-primary/50">Cek Suhu Motor Servo</span>
+                                        <span class="text-[#5c6b7f] text-xs">Selesai jam 08:15 WIB</span>
+                                    </div>
+                                </label>
+                                <label class="flex items-start gap-3 p-3 hover:bg-[#283039] rounded-lg cursor-pointer group transition-colors select-none">
+                                    <div class="relative flex items-center pt-0.5">
+                                        <input class="peer h-5 w-5 cursor-pointer appearance-none rounded border border-[#3b4754] bg-[#111418] checked:border-primary checked:bg-primary transition-all" type="checkbox"/>
+                                        <span class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-white opacity-0 peer-checked:opacity-100">
+                                            <span class="material-symbols-outlined text-[16px] font-bold">check</span>
+                                        </span>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span class="text-white text-sm font-medium group-hover:text-primary transition-colors">Verifikasi Tombol Stop Darurat</span>
+                                        <span class="text-[#9dabb9] text-xs">Kritis Keselamatan</span>
+                                    </div>
+                                </label>
+                                <label class="flex items-start gap-3 p-3 hover:bg-[#283039] rounded-lg cursor-pointer group transition-colors select-none">
+                                    <div class="relative flex items-center pt-0.5">
+                                        <input class="peer h-5 w-5 cursor-pointer appearance-none rounded border border-[#3b4754] bg-[#111418] checked:border-primary checked:bg-primary transition-all" type="checkbox"/>
+                                        <span class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-white opacity-0 peer-checked:opacity-100">
+                                            <span class="material-symbols-outlined text-[16px] font-bold">check</span>
+                                        </span>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span class="text-white text-sm font-medium group-hover:text-primary transition-colors">Periksa Konektor Kabel</span>
+                                        <span class="text-[#9dabb9] text-xs">Fokus pada Unit B-04</span>
+                                    </div>
+                                </label>
+                                <label class="flex items-start gap-3 p-3 hover:bg-[#283039] rounded-lg cursor-pointer group transition-colors select-none">
+                                    <div class="relative flex items-center pt-0.5">
+                                        <input class="peer h-5 w-5 cursor-pointer appearance-none rounded border border-[#3b4754] bg-[#111418] checked:border-primary checked:bg-primary transition-all" type="checkbox"/>
+                                        <span class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-white opacity-0 peer-checked:opacity-100">
+                                            <span class="material-symbols-outlined text-[16px] font-bold">check</span>
+                                        </span>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span class="text-white text-sm font-medium group-hover:text-primary transition-colors">Bersihkan Permukaan Panel Kontrol</span>
+                                    </div>
+                                </label>
+                                <label class="flex items-start gap-3 p-3 hover:bg-[#283039] rounded-lg cursor-pointer group transition-colors select-none">
+                                    <div class="relative flex items-center pt-0.5">
+                                        <input class="peer h-5 w-5 cursor-pointer appearance-none rounded border border-[#3b4754] bg-[#111418] checked:border-primary checked:bg-primary transition-all" type="checkbox"/>
+                                        <span class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-white opacity-0 peer-checked:opacity-100">
+                                            <span class="material-symbols-outlined text-[16px] font-bold">check</span>
+                                        </span>
+                                    </div>
+                                    <div class="flex flex-col">
+                                        <span class="text-white text-sm font-medium group-hover:text-primary transition-colors">Cek Level Cairan Hidrolik</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="p-4 border-t border-[#283039]">
+                            <button class="w-full flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold shadow-lg shadow-blue-500/20 hover:bg-primary/90 transition-all">
+                                Kirim Log Harian
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Annual Calibration Progress -->
+                <div class="mt-6 mb-10">
+                    <div class="bg-[#1c242c] rounded-xl border border-[#283039] p-6 flex flex-col md:flex-row gap-6 items-center">
+                        <div class="flex items-center gap-4 min-w-[240px]">
+                            <div class="size-12 rounded-full bg-primary/20 flex items-center justify-center text-primary shrink-0">
+                                <span class="material-symbols-outlined text-[28px]">settings_suggest</span>
+                            </div>
+                            <div>
+                                <h3 class="text-white font-bold text-lg">Kalibrasi Sistem Tahunan</h3>
+                                <p class="text-[#9dabb9] text-sm">Pemeliharaan kritis untuk kepatuhan ISO.</p>
+                            </div>
+                        </div>
+                        <div class="flex-1 w-full flex flex-col gap-2">
+                            <div class="flex justify-between items-end">
+                                <span class="text-white text-sm font-medium">Progres</span>
+                                <span class="text-primary font-bold text-lg">85%</span>
+                            </div>
+                            <div class="w-full bg-[#283039] h-3 rounded-full overflow-hidden">
+                                <div class="bg-gradient-to-r from-blue-600 to-primary h-full rounded-full relative" style="width: 85%;">
+                                    <div class="absolute right-0 top-0 bottom-0 w-1 bg-white/50 animate-pulse"></div>
+                                </div>
+                            </div>
+                            <p class="text-[#9dabb9] text-xs text-right mt-1">Langkah Terakhir Selesai: <span class="text-white">Optimasi Voltase</span></p>
+                        </div>
+                        <button class="shrink-0 flex items-center gap-2 text-sm font-medium text-white bg-[#283039] px-4 py-2.5 rounded-lg border border-[#3b4754] hover:bg-[#3b4754] transition-colors">
+                            Lihat Detail
+                            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manajemen Pesanan - Pudak Servo Trainer</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;family=Noto+Sans:wght@300..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#1c242c",
+                        "border-dark": "#283039",
+                        "text-secondary": "#9dabb9",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased selection:bg-primary selection:text-white overflow-hidden">
+<div class="flex h-screen w-full">
+<aside class="flex w-64 flex-col border-r border-border-dark bg-surface-dark shrink-0">
+<div class="flex h-16 items-center gap-3 px-6 border-b border-border-dark">
+<div class="size-8 text-primary">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold tracking-tight text-white">Pudak Servo</h2>
+</div>
+<nav class="flex flex-1 flex-col gap-1 p-4">
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-text-secondary hover:bg-background-dark hover:text-white transition-colors" href="dashboard.html">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-sm font-medium">Beranda</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-text-secondary hover:bg-background-dark hover:text-white transition-colors" href="production.html">
+<span class="material-symbols-outlined text-[20px]">factory</span>
+<span class="text-sm font-medium">Produksi</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-text-secondary hover:bg-background-dark hover:text-white transition-colors" href="kualitas.html">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+<span class="text-sm font-medium">Kontrol Kualitas</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg bg-primary/10 px-3 py-2 text-primary transition-colors border border-primary/20" href="penjualan.html">
+<span class="material-symbols-outlined text-[20px] fill-1">shopping_cart</span>
+<span class="text-sm font-bold">Penjualan</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-text-secondary hover:bg-background-dark hover:text-white transition-colors" href="pemeliharaan.html">
+<span class="material-symbols-outlined text-[20px]">build</span>
+<span class="text-sm font-medium">Pemeliharaan</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-text-secondary hover:bg-background-dark hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="text-sm font-medium">Pengguna</span>
+</a>
+<div class="mt-auto pt-4 border-t border-border-dark">
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-text-secondary hover:bg-background-dark hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="text-sm font-medium">Pengaturan</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-text-secondary hover:bg-red-500/10 hover:text-red-400 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="text-sm font-medium">Keluar</span>
+</a>
+</div>
+</nav>
+</aside>
+<div class="flex flex-1 flex-col overflow-hidden">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-border-dark bg-background-dark px-6 py-3 shrink-0">
+<div class="flex items-center gap-4">
+<div class="relative hidden md:block">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-text-secondary">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</span>
+<input class="w-96 rounded-lg bg-surface-dark border border-border-dark py-2 pl-10 pr-4 text-sm text-white placeholder-text-secondary focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Cari pesanan..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center rounded-full p-2 text-text-secondary hover:bg-surface-dark hover:text-white transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-9 w-9 overflow-hidden rounded-full border border-border-dark bg-surface-dark">
+<img alt="User Avatar" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbHs64NvI7HTy2c2KkS2xrddXdaBJYd8W4qgOWIrwKIvD4Be5NChLrsNxRv6RBj1K6bOf6A8CdyjSeB1n_fBlDWCcMDTtnI9ZCOL_kaoIH-ETK6LZkNZfH0-5aaq1mpNvoP2HgVYWVXk9oo-90hrpeWiMEb1yZg0dxPmKljxwED2IiijnoV_cXxn587e45A0E15PGU5MKj9PkPUr8mD4ovR4PX_6lr80sDfXDU5VIVbEbzg6HApYDSbGRj_X_R6yQqj5bOQJb44Q"/>
+</div>
+</div>
+</header>
+<main class="flex flex-1 overflow-hidden">
+<div class="flex w-full flex-col border-r border-border-dark bg-background-dark md:w-[400px] lg:w-[450px] shrink-0">
+<div class="flex items-center justify-between border-b border-border-dark px-6 py-4">
+<div>
+<h1 class="text-xl font-bold text-white">Pesanan Aktif</h1>
+<p class="text-sm text-text-secondary">12 pesanan dalam produksi</p>
+</div>
+<button class="flex items-center justify-center rounded-lg bg-surface-dark border border-border-dark p-2 text-text-secondary hover:text-white hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar">
+<div class="group flex cursor-pointer flex-col gap-1 border-l-4 border-primary bg-surface-dark/50 px-5 py-4 hover:bg-surface-dark transition-colors">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-primary">#PO-2023-891</span>
+<span class="text-xs font-medium text-text-secondary">2 jam yang lalu</span>
+</div>
+<h3 class="text-base font-bold text-white">Universitas Jakarta</h3>
+<div class="flex items-center justify-between mt-1">
+<span class="text-sm text-text-secondary">PT-900 Servo Trainer</span>
+<div class="flex items-center gap-1.5 rounded bg-primary/20 px-2 py-0.5 text-xs font-medium text-primary">
+<span class="material-symbols-outlined text-[14px]">engineering</span>
+<span>Hari 42</span>
+</div>
+</div>
+</div>
+<div class="group flex cursor-pointer flex-col gap-1 border-l-4 border-transparent border-b border-b-border-dark px-5 py-4 hover:bg-surface-dark transition-colors">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-text-secondary group-hover:text-primary">#PO-2023-892</span>
+<span class="text-xs font-medium text-text-secondary">1 hari yang lalu</span>
+</div>
+<h3 class="text-base font-bold text-white group-hover:text-primary/90 transition-colors">Politeknik Bandung</h3>
+<div class="flex items-center justify-between mt-1">
+<span class="text-sm text-text-secondary">Kit Elektronika Analog</span>
+<div class="flex items-center gap-1.5 rounded bg-amber-500/20 px-2 py-0.5 text-xs font-medium text-amber-500">
+<span class="material-symbols-outlined text-[14px]">build</span>
+<span>Hari 26</span>
+</div>
+</div>
+</div>
+<div class="group flex cursor-pointer flex-col gap-1 border-l-4 border-transparent border-b border-b-border-dark px-5 py-4 hover:bg-surface-dark transition-colors">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-text-secondary group-hover:text-primary">#PO-2023-895</span>
+<span class="text-xs font-medium text-text-secondary">3 hari yang lalu</span>
+</div>
+<h3 class="text-base font-bold text-white group-hover:text-primary/90 transition-colors">SMK Negeri 1</h3>
+<div class="flex items-center justify-between mt-1">
+<span class="text-sm text-text-secondary">Digital Trainer Kit</span>
+<div class="flex items-center gap-1.5 rounded bg-emerald-500/20 px-2 py-0.5 text-xs font-medium text-emerald-500">
+<span class="material-symbols-outlined text-[14px]">inventory</span>
+<span>Hari 5</span>
+</div>
+</div>
+</div>
+<div class="group flex cursor-pointer flex-col gap-1 border-l-4 border-transparent border-b border-b-border-dark px-5 py-4 hover:bg-surface-dark transition-colors">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-text-secondary group-hover:text-primary">#PO-2023-898</span>
+<span class="text-xs font-medium text-text-secondary">5 jam yang lalu</span>
+</div>
+<h3 class="text-base font-bold text-white group-hover:text-primary/90 transition-colors">Institut Teknologi</h3>
+<div class="flex items-center justify-between mt-1">
+<span class="text-sm text-text-secondary">PLC Training System</span>
+<div class="flex items-center gap-1.5 rounded bg-purple-500/20 px-2 py-0.5 text-xs font-medium text-purple-400">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>Menunggu QC</span>
+</div>
+</div>
+</div>
+<div class="group flex cursor-pointer flex-col gap-1 border-l-4 border-transparent border-b border-b-border-dark px-5 py-4 hover:bg-surface-dark transition-colors">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-text-secondary group-hover:text-primary">#PO-2023-901</span>
+<span class="text-xs font-medium text-text-secondary">1 minggu yang lalu</span>
+</div>
+<h3 class="text-base font-bold text-white group-hover:text-primary/90 transition-colors">Pusat Pelatihan Bali</h3>
+<div class="flex items-center justify-between mt-1">
+<span class="text-sm text-text-secondary">Set Mekatronika</span>
+<div class="flex items-center gap-1.5 rounded bg-blue-500/20 px-2 py-0.5 text-xs font-medium text-blue-400">
+<span class="material-symbols-outlined text-[14px]">science</span>
+<span>Hari 12</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-1 flex-col overflow-hidden bg-background-dark/50">
+<div class="flex items-center justify-between border-b border-border-dark bg-surface-dark/30 px-8 py-3 backdrop-blur-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-text-secondary">receipt_long</span>
+<span class="text-lg font-bold text-white">Detail Pesanan</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 rounded-lg bg-surface-dark border border-border-dark px-4 py-2 text-sm font-medium text-white hover:bg-border-dark transition-colors">
+<span class="material-symbols-outlined text-[18px]">print</span>
+                                Cetak Faktur
+                            </button>
+<button class="flex items-center gap-2 rounded-lg bg-surface-dark border border-border-dark px-4 py-2 text-sm font-medium text-white hover:bg-border-dark transition-colors">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+                                Edit Pesanan
+                            </button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-8 custom-scrollbar">
+<div class="mx-auto flex max-w-5xl flex-col gap-8">
+<div class="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+<div class="flex items-start gap-4">
+<div class="flex size-16 items-center justify-center rounded-xl bg-gradient-to-br from-blue-900 to-slate-900 border border-border-dark shadow-inner">
+<span class="material-symbols-outlined text-3xl text-primary">school</span>
+</div>
+<div>
+<h1 class="text-3xl font-bold text-white tracking-tight">Universitas Jakarta</h1>
+<div class="flex items-center gap-2 text-text-secondary mt-1">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="text-sm">Jl. Rawamangun Muka, Jakarta Timur</span>
+</div>
+<div class="flex items-center gap-4 mt-3">
+<div class="flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-400">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                                Klien Aktif
+                                            </div>
+<div class="text-xs text-text-secondary">Klien sejak 2018</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<div class="text-sm font-medium text-text-secondary">Referensi Pesanan</div>
+<div class="text-xl font-bold text-white font-mono">#PO-2023-891</div>
+<div class="text-sm text-text-secondary">Dipesan pada 12 Okt 2023</div>
+</div>
+</div>
+<div class="rounded-xl border border-border-dark bg-surface-dark p-6">
+<div class="mb-4 flex items-center justify-between">
+<h3 class="text-lg font-bold text-white">Tonggak Produksi</h3>
+<span class="text-sm font-bold text-primary">Hari 42 dari 60</span>
+</div>
+<div class="relative h-3 w-full overflow-hidden rounded-full bg-background-dark">
+<div class="absolute inset-y-0 left-0 w-[70%] rounded-full bg-primary shadow-[0_0_12px_rgba(19,127,236,0.6)]"></div>
+</div>
+<div class="mt-4 flex justify-between text-xs font-medium text-text-secondary">
+<div class="flex flex-col items-center gap-1">
+<div class="size-3 rounded-full bg-primary"></div>
+<span class="text-white">Pesanan Dikonfirmasi</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<div class="size-3 rounded-full bg-primary"></div>
+<span class="text-white">Persiapan Bahan</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<div class="size-3 rounded-full bg-primary"></div>
+<span class="text-white">Perakitan</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<div class="size-3 rounded-full bg-border-dark ring-2 ring-primary ring-offset-2 ring-offset-surface-dark"></div>
+<span class="text-primary font-bold">Dalam Produksi</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<div class="size-3 rounded-full bg-border-dark"></div>
+<span>QC</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<div class="size-3 rounded-full bg-border-dark"></div>
+<span>Pengiriman</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+<div class="lg:col-span-2 flex flex-col gap-6">
+<div class="rounded-xl border border-border-dark bg-surface-dark overflow-hidden">
+<div class="border-b border-border-dark bg-background-dark/50 px-6 py-4">
+<h3 class="font-bold text-white">Rincian Peralatan</h3>
+</div>
+<div class="p-6">
+<div class="flex items-start gap-4">
+<div class="h-20 w-24 shrink-0 overflow-hidden rounded-lg bg-background-dark border border-border-dark">
+<img alt="Technical servo trainer equipment" class="h-full w-full object-cover" data-alt="Technical servo trainer equipment closeup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwW2IiAGGxeOX0Oayq5RsisyAOk9Cm_exLHu8pu-Wrl_ndXEBqmAn-Wx9kIb2Tb3VFvx2l-vR_wZ2PRf9ybEMwACjg_iOWdphiz34jJxOq8oAiQPegdXNj0oci9ul74SrZ95-8lNcHXS_jWyC1_RulIbClzIoGTcBNy36zrKefAY2geNjtiD6FaU77F9uYUyB6DCp0yd5Da9ZsGPqyERZRiekgmO90KuYGXHcBRGy-9r-0Wsd8xnHug8dGdw-5ugS7zqN5rGi32w"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between">
+<h4 class="text-lg font-bold text-white">PT-900 Servo Motor Trainer</h4>
+<span class="font-mono text-white">Rp 195.000.000</span>
+</div>
+<p class="mt-1 text-sm text-text-secondary line-clamp-2">Sistem pelatihan lengkap untuk kontrol motor servo AC/DC, termasuk pengendali PID, unit catu daya, dan perangkat lunak antarmuka PC.</p>
+<div class="mt-3 flex gap-2">
+<span class="inline-flex items-center rounded bg-background-dark px-2 py-1 text-xs font-medium text-text-secondary border border-border-dark">Qty: 1 Unit</span>
+<span class="inline-flex items-center rounded bg-background-dark px-2 py-1 text-xs font-medium text-text-secondary border border-border-dark">Garansi: 2 Tahun</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="rounded-xl border border-border-dark bg-surface-dark overflow-hidden">
+<div class="border-b border-border-dark bg-background-dark/50 px-6 py-4 flex justify-between items-center">
+<h3 class="font-bold text-white">Status Pembayaran</h3>
+<span class="flex items-center gap-1.5 rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-500 border border-amber-500/20">
+<span class="material-symbols-outlined text-[14px]">pending</span>
+                                                Pembayaran Parsial
+                                            </span>
+</div>
+<div class="p-6">
+<div class="grid grid-cols-3 gap-4">
+<div class="rounded-lg bg-background-dark p-4 border border-border-dark">
+<div class="text-xs text-text-secondary mb-1">Nilai Total</div>
+<div class="text-xl font-bold text-white">Rp 195jt</div>
+</div>
+<div class="rounded-lg bg-primary/10 p-4 border border-primary/20 relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 text-primary/10 group-hover:text-primary/20 transition-colors">
+<span class="material-symbols-outlined text-[80px]">payments</span>
+</div>
+<div class="text-xs text-primary font-medium mb-1 flex items-center gap-1">
+                                                        DP Terbayar (50%)
+                                                        <span class="material-symbols-outlined text-[14px]">check_circle</span>
+</div>
+<div class="text-xl font-bold text-white relative z-10">Rp 97.5jt</div>
+<div class="text-[10px] text-text-secondary mt-1 relative z-10">Diterima 1 Nov 2023</div>
+</div>
+<div class="rounded-lg bg-background-dark p-4 border border-border-dark">
+<div class="text-xs text-text-secondary mb-1">Sisa Tagihan</div>
+<div class="text-xl font-bold text-white">Rp 97.5jt</div>
+<div class="text-[10px] text-text-secondary mt-1">Jatuh tempo saat pengiriman</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col rounded-xl border border-border-dark bg-surface-dark h-full max-h-[600px]">
+<div class="border-b border-border-dark bg-background-dark/50 px-6 py-4">
+<h3 class="font-bold text-white">Riwayat Keputusan Pembelian</h3>
+</div>
+<div class="flex-1 overflow-y-auto p-6 custom-scrollbar">
+<div class="relative border-l border-border-dark ml-3 space-y-8">
+<div class="relative pl-8">
+<span class="absolute -left-[9px] top-1 flex size-[18px] items-center justify-center rounded-full bg-surface-dark border-2 border-primary">
+<div class="size-1.5 rounded-full bg-primary"></div>
+</span>
+<div class="flex flex-col gap-1">
+<span class="text-xs font-semibold text-primary">Hari Ini, 10:30 WIB</span>
+<p class="text-sm font-medium text-white">Milestone produksi tercapai: Perakitan</p>
+<p class="text-xs text-text-secondary">Perakitan sasis selesai, pindah ke pemasangan kabel.</p>
+</div>
+</div>
+<div class="relative pl-8">
+<span class="absolute -left-[9px] top-1 flex size-[18px] items-center justify-center rounded-full bg-surface-dark border-2 border-border-dark">
+<div class="size-1.5 rounded-full bg-text-secondary"></div>
+</span>
+<div class="flex flex-col gap-1">
+<span class="text-xs font-semibold text-text-secondary">1 Nov 2023</span>
+<p class="text-sm font-medium text-white">Uang Muka Diterima</p>
+<p class="text-xs text-text-secondary">DP 50% (Rp 97.5jt) dikonfirmasi oleh Keuangan.</p>
+</div>
+</div>
+<div class="relative pl-8">
+<span class="absolute -left-[9px] top-1 flex size-[18px] items-center justify-center rounded-full bg-surface-dark border-2 border-border-dark">
+<div class="size-1.5 rounded-full bg-text-secondary"></div>
+</span>
+<div class="flex flex-col gap-1">
+<span class="text-xs font-semibold text-text-secondary">28 Okt 2023</span>
+<p class="text-sm font-medium text-white">Pesanan Pembelian Diterbitkan</p>
+<p class="text-xs text-text-secondary">Dokumen PO resmi diterima dari klien.</p>
+</div>
+</div>
+<div class="relative pl-8">
+<span class="absolute -left-[9px] top-1 flex size-[18px] items-center justify-center rounded-full bg-surface-dark border-2 border-border-dark">
+<div class="size-1.5 rounded-full bg-text-secondary"></div>
+</span>
+<div class="flex flex-col gap-1">
+<span class="text-xs font-semibold text-text-secondary">15 Okt 2023</span>
+<p class="text-sm font-medium text-white">Spesifikasi Diselesaikan</p>
+<p class="text-xs text-text-secondary">Persyaratan teknis disetujui oleh Kepala Departemen.</p>
+</div>
+</div>
+<div class="relative pl-8">
+<span class="absolute -left-[9px] top-1 flex size-[18px] items-center justify-center rounded-full bg-surface-dark border-2 border-border-dark">
+<div class="size-1.5 rounded-full bg-text-secondary"></div>
+</span>
+<div class="flex flex-col gap-1">
+<span class="text-xs font-semibold text-text-secondary">2 Okt 2023</span>
+<p class="text-sm font-medium text-white">Permintaan Awal</p>
+<p class="text-xs text-text-secondary">Klien meminta penawaran untuk Servo Trainer.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="border-t border-border-dark bg-background-dark p-6 shrink-0">
+<div class="mx-auto flex max-w-5xl items-center justify-end gap-4">
+<button class="flex items-center gap-2 rounded-lg bg-surface-dark border border-border-dark px-6 py-2.5 text-sm font-medium text-white hover:bg-border-dark transition-colors">
+<span class="material-symbols-outlined text-[20px]">email</span>
+                                Kirim Email Pembaruan
+                            </button>
+<button class="flex items-center gap-2 rounded-lg bg-surface-dark border border-border-dark px-6 py-2.5 text-sm font-medium text-white hover:bg-border-dark transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit_calendar</span>
+                                Jadwal Ulang
+                            </button>
+<div class="h-8 w-px bg-border-dark mx-2"></div>
+<button class="flex items-center gap-2 rounded-lg bg-emerald-600 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-emerald-900/20 hover:bg-emerald-500 transition-colors">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+                                Konfirmasi Rincian
+                            </button>
+<button class="flex items-center gap-2 rounded-lg bg-primary px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-blue-900/20 hover:bg-blue-600 transition-colors">
+<span class="material-symbols-outlined text-[20px]">update</span>
+                                Perbarui Kemajuan
+                            </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+<style>.custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #101922; 
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #283039; 
+            border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #3b4754; 
+        }
+    </style>
+
+</body></html>

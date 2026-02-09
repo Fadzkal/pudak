@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pudak Servo Trainer - Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#1a242f",
+                        "border-dark": "#283039",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-x-hidden">
+<div class="flex h-screen w-full flex-col md:flex-row">
+<aside class="w-full md:w-72 bg-[#111418] border-r border-border-dark flex flex-col justify-between shrink-0 h-full overflow-y-auto">
+<div class="flex flex-col gap-4 p-4">
+<div class="flex items-center gap-3 pb-4 border-b border-border-dark">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-12 shrink-0 bg-primary/20" data-alt="Portrait of a male administrator" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDN_Ft_brJNeEK4kJFFQutp6P99VyHUUGn1wfvGJY1XxZDDyb8ckUh_pU0O1v2UXFXLygzTyGQnJddtF8A6U-N_nwpESixDJGr332b_3xvDyQZdKCJfs16qOQiPibP68R7AmLV07FdkyghLRXx734NP1NCYQPRi72l6GzpUAW17pCtdT2mQchVRiHb_KI8CwKu3HB7sEe0fjbAOIdOnAZ3-jqklyETtZvpNH7aw7GPH3vh0BM9aaao100lxjGv1orGpxEo_7FVkKQ");'></div>
+<div class="flex flex-col">
+<h1 class="text-white text-base font-medium leading-normal">Pudak Servo</h1>
+<p class="text-[#9dabb9] text-xs font-normal leading-normal">Trainer Admin</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary text-white transition-colors" href="dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Beranda</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#9dabb9] hover:bg-surface-dark hover:text-white transition-colors" href="production.html">
+<span class="material-symbols-outlined">factory</span>
+<span class="text-sm font-medium">Produksi</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#9dabb9] hover:bg-surface-dark hover:text-white transition-colors" href="kualitas.html">
+<span class="material-symbols-outlined">verified</span>
+<span class="text-sm font-medium">Kontrol Kualitas</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#9dabb9] hover:bg-surface-dark hover:text-white transition-colors" href="penjualan.html">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-sm font-medium">Penjualan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#9dabb9] hover:bg-surface-dark hover:text-white transition-colors" href="pemeliharaan.html">
+<span class="material-symbols-outlined">build</span>
+<span class="text-sm font-medium">Pemeliharaan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#9dabb9] hover:bg-surface-dark hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Pengguna</span>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-1 p-4 border-t border-border-dark">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#9dabb9] hover:bg-surface-dark hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Pengaturan</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#9dabb9] hover:bg-surface-dark hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-medium">Keluar</span>
+</a>
+</div>
+</aside>
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<header class="flex items-center justify-between border-b border-border-dark bg-background-light dark:bg-background-dark px-6 py-4 shrink-0">
+<div class="flex items-center gap-4">
+<div class="bg-primary/20 p-2 rounded-lg text-primary">
+<span class="material-symbols-outlined">monitor_heart</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-xl font-bold leading-tight">Dashboard Overview</h2>
+</div>
+<div class="flex items-center gap-4 md:gap-6">
+<div class="hidden md:flex items-center bg-white dark:bg-surface-dark rounded-lg px-3 py-2 w-64 border border-slate-200 dark:border-border-dark">
+<span class="material-symbols-outlined text-slate-400 text-[20px]">search</span>
+<input class="bg-transparent border-none text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:ring-0 w-full ml-2" placeholder="Search system..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-slate-200 dark:hover:bg-surface-dark text-slate-500 dark:text-slate-400 transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-background-dark"></span>
+</button>
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-slate-200 dark:hover:bg-surface-dark text-slate-500 dark:text-slate-400 transition-colors">
+<span class="material-symbols-outlined">calendar_today</span>
+</button>
+<div class="w-px h-8 bg-slate-300 dark:bg-border-dark mx-1"></div>
+<div class="text-right hidden lg:block">
+<p class="text-xs font-medium text-slate-900 dark:text-white">Admin</p>
+<p class="text-[10px] text-slate-500">Jakarta, ID</p>
+</div>
+</div>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-6 scrollbar-hide">
+<div class="max-w-7xl mx-auto flex flex-col gap-6">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-white dark:bg-surface-dark rounded-xl p-5 border border-slate-200 dark:border-border-dark shadow-sm flex flex-col justify-between h-full">
+<div class="flex justify-between items-start mb-4">
+<div class="bg-blue-500/10 p-2 rounded-lg text-blue-500">
+<span class="material-symbols-outlined">precision_manufacturing</span>
+</div>
+<span class="text-xs font-medium text-emerald-500 bg-emerald-500/10 px-2 py-1 rounded">+2 this week</span>
+</div>
+<div>
+<p class="text-slate-500 dark:text-[#9dabb9] text-sm font-medium">Units in Production</p>
+<h3 class="text-slate-900 dark:text-white text-3xl font-bold mt-1">12 <span class="text-sm font-normal text-slate-400 dark:text-[#9dabb9]">Active</span></h3>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark rounded-xl p-5 border border-slate-200 dark:border-border-dark shadow-sm flex flex-col justify-between h-full">
+<div class="flex justify-between items-start mb-4">
+<div class="bg-indigo-500/10 p-2 rounded-lg text-indigo-500">
+<span class="material-symbols-outlined">fact_check</span>
+</div>
+<span class="text-xs font-medium text-emerald-500 bg-emerald-500/10 px-2 py-1 rounded">+1.5% rate</span>
+</div>
+<div>
+<p class="text-slate-500 dark:text-[#9dabb9] text-sm font-medium">QC Pass Rate</p>
+<h3 class="text-slate-900 dark:text-white text-3xl font-bold mt-1">98%</h3>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark rounded-xl p-5 border border-slate-200 dark:border-border-dark shadow-sm flex flex-col justify-between h-full">
+<div class="flex justify-between items-start mb-4">
+<div class="bg-amber-500/10 p-2 rounded-lg text-amber-500">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+<span class="text-xs font-medium text-amber-500 bg-amber-500/10 px-2 py-1 rounded">Action Required</span>
+</div>
+<div>
+<p class="text-slate-500 dark:text-[#9dabb9] text-sm font-medium">Pending Orders</p>
+<h3 class="text-slate-900 dark:text-white text-3xl font-bold mt-1">5 <span class="text-sm font-normal text-slate-400 dark:text-[#9dabb9]">Orders</span></h3>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark rounded-xl p-5 border border-red-500/20 shadow-sm flex flex-col justify-between h-full relative overflow-hidden group">
+<div class="absolute right-0 top-0 w-16 h-16 bg-red-500/10 rounded-bl-full -mr-8 -mt-8 group-hover:bg-red-500/20 transition-all"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div class="bg-red-500/10 p-2 rounded-lg text-red-500">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<span class="text-xs font-medium text-red-500 bg-red-500/10 px-2 py-1 rounded">Urgent</span>
+</div>
+<div class="relative z-10">
+<p class="text-slate-500 dark:text-[#9dabb9] text-sm font-medium">Maintenance Alerts</p>
+<h3 class="text-slate-900 dark:text-white text-3xl font-bold mt-1">3 <span class="text-sm font-normal text-slate-400 dark:text-[#9dabb9]">Critical</span></h3>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-border-dark shadow-sm p-6">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Active Batch Timeline</h3>
+<button class="text-primary text-sm font-medium hover:underline">View All Batches</button>
+</div>
+<div class="flex flex-col gap-6">
+<div class="flex flex-col gap-2">
+<div class="flex justify-between text-sm">
+<span class="font-medium text-slate-900 dark:text-white">Batch A-102: <span class="text-slate-500 dark:text-[#9dabb9] font-normal">Assembly</span></span>
+<span class="text-primary font-medium">60%</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-background-dark rounded-full h-2.5">
+<div class="bg-primary h-2.5 rounded-full" style="width: 60%"></div>
+</div>
+<div class="flex justify-between text-xs text-slate-400 mt-1">
+<span>Started: Oct 12</span>
+<span>Est. Finish: Oct 20</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between text-sm">
+<span class="font-medium text-slate-900 dark:text-white">Batch A-102: <span class="text-slate-500 dark:text-[#9dabb9] font-normal">Calibration</span></span>
+<span class="text-amber-500 font-medium">20% (Delayed)</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-background-dark rounded-full h-2.5">
+<div class="bg-amber-500 h-2.5 rounded-full" style="width: 20%"></div>
+</div>
+<div class="flex justify-between text-xs text-slate-400 mt-1">
+<span>Started: Oct 14</span>
+<span>Est. Finish: Oct 22</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between text-sm">
+<span class="font-medium text-slate-900 dark:text-white">Batch B-205: <span class="text-slate-500 dark:text-[#9dabb9] font-normal">Material Sourcing</span></span>
+<span class="text-emerald-500 font-medium">Completed</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-background-dark rounded-full h-2.5">
+<div class="bg-emerald-500 h-2.5 rounded-full" style="width: 100%"></div>
+</div>
+<div class="flex justify-between text-xs text-slate-400 mt-1">
+<span>Finished: Oct 10</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-border-dark shadow-sm p-6">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Ecosystem Status</h3>
+<span class="flex size-2 bg-emerald-500 rounded-full shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span>
+</div>
+<div class="relative py-4">
+<div class="absolute left-6 top-6 bottom-6 w-0.5 bg-slate-200 dark:bg-border-dark -z-0"></div>
+<div class="flex flex-col gap-6 relative z-10">
+<div class="flex items-start gap-4">
+<div class="bg-slate-100 dark:bg-background-dark p-2 rounded-full border border-slate-200 dark:border-border-dark shrink-0">
+<span class="material-symbols-outlined text-primary text-xl">input</span>
+</div>
+<div>
+<h4 class="text-sm font-semibold text-slate-900 dark:text-white">Input Controller</h4>
+<p class="text-xs text-slate-500 dark:text-[#9dabb9]">Signal verified. Low latency.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="bg-slate-100 dark:bg-background-dark p-2 rounded-full border border-slate-200 dark:border-border-dark shrink-0">
+<span class="material-symbols-outlined text-primary text-xl">settings_motion_mode</span>
+</div>
+<div>
+<h4 class="text-sm font-semibold text-slate-900 dark:text-white">Servo Mechanism</h4>
+<p class="text-xs text-slate-500 dark:text-[#9dabb9]">Running at 92% efficiency.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="bg-slate-100 dark:bg-background-dark p-2 rounded-full border border-slate-200 dark:border-border-dark shrink-0">
+<span class="material-symbols-outlined text-primary text-xl">output</span>
+</div>
+<div>
+<h4 class="text-sm font-semibold text-slate-900 dark:text-white">Output Analytics</h4>
+<p class="text-xs text-slate-500 dark:text-[#9dabb9]">Data logging active.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-slate-100 dark:border-border-dark">
+<button class="w-full py-2 rounded-lg border border-slate-200 dark:border-border-dark text-slate-600 dark:text-[#9dabb9] text-sm hover:bg-slate-50 dark:hover:bg-background-dark transition-colors">View System Topology</button>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-border-dark shadow-sm overflow-hidden">
+<div class="p-6 border-b border-slate-200 dark:border-border-dark flex justify-between items-center">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Recent Activity</h3>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-background-dark text-slate-600 dark:text-[#9dabb9]">Filter</button>
+<button class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-background-dark text-slate-600 dark:text-[#9dabb9]">Export</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm text-slate-500 dark:text-[#9dabb9]">
+<thead class="bg-slate-50 dark:bg-background-dark text-xs uppercase font-medium text-slate-900 dark:text-white">
+<tr>
+<th class="px-6 py-4">ID</th>
+<th class="px-6 py-4">Action</th>
+<th class="px-6 py-4">User</th>
+<th class="px-6 py-4">Date</th>
+<th class="px-6 py-4 text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-border-dark">
+<tr class="hover:bg-slate-50 dark:hover:bg-background-dark/50 transition-colors">
+<td class="px-6 py-4 font-mono text-slate-900 dark:text-white">#ACT-892</td>
+<td class="px-6 py-4 font-medium text-slate-900 dark:text-white">QC Report #402 Approved</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-cover bg-center" data-alt="Portrait of Sarah Jenkins" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAWbbHHSYOpbWgnMg_pP0WPXCFEl_loBsWvbvA_3VQNCvxcAUbvicuW98XWdaUvp-nylAVBDBPDmryzZ13Sx7DtftwGyLsslAlBFFXLn_BcJVgXjUCLOi6jol7Kc5Cfs5il6jzsmBRomfz4FdLnH0JNPkrrVxQOB0DG8UH0jby-W4SjWwKY2c23ltgy06nHLlCnJXIpF6Gier7F4t_T5hyEl3swnMlaH5IgzQSIOR-8H_jMqd0VW4LhaXFCdTFwahjxRPPdcYoVZw");'></div>
+<span>Sarah Jenkins</span>
+</div>
+</td>
+<td class="px-6 py-4">Oct 16, 2023 - 10:42 AM</td>
+<td class="px-6 py-4 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-500">
+                                            Completed
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-background-dark/50 transition-colors">
+<td class="px-6 py-4 font-mono text-slate-900 dark:text-white">#ACT-891</td>
+<td class="px-6 py-4 font-medium text-slate-900 dark:text-white">Inventory Adjustment: Servo Motors</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-cover bg-center" data-alt="Portrait of Michael Chen" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA77VYecV6QtB1FZOrr7vigyYtdUc9GZxwBOyfEQad8j0xo5ZhkYUAOrv1ZAAXMb6OI7QGt2CJlB_Vgo8hlN8G_373rQatSuLBtjEalIZQinQxZIGWfcURXuiedGOHN293jUKsXRMRKvwBwfh70zSY9uKXj_HfpZj1no4_fbHHh4zrf2nBSgw1i6xMiCN-GWLrCOAi5sBCbtwqwqRkBXzJqEs0xeVjAu61txxSQL_iul0RMEENA643nIA__Wea9ohDIhGUXg-b3bA");'></div>
+<span>Michael Chen</span>
+</div>
+</td>
+<td class="px-6 py-4">Oct 16, 2023 - 09:15 AM</td>
+<td class="px-6 py-4 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-800 dark:bg-slate-700/50 dark:text-slate-300">
+                                            Logged
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-background-dark/50 transition-colors">
+<td class="px-6 py-4 font-mono text-slate-900 dark:text-white">#ACT-890</td>
+<td class="px-6 py-4 font-medium text-slate-900 dark:text-white">Maintenance Request: Conveyor Belt 3</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-6 rounded-full bg-cover bg-center" data-alt="Portrait of Pudak Servo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBzPDdraQ44uCVVZGGKhxAlu60MPoWChOit02ypjFQOMEoLoVRWEYgPkXNn5quSGkFQf4ZQJDRLZbaZVN4OMUxgbeKztPeizlUTDiBsnAMZzASh2uk371L36yEf3uhLM0hCn2wmzEiTTQbjCa5VpsJTZBT7IAQuRDf6rXSV4jEc84K3JGyJZ8fs_X1md81ttjuIchYkzzCeyFFmDp1JNuWriN2SXMmRZ8j-nUehhNoafsAEL-Vy_zhTKEIe3tSdPQnPWHVN7_63wA");'></div>
+<span>System Auto</span>
+</div>
+</td>
+<td class="px-6 py-4">Oct 15, 2023 - 04:30 PM</td>
+<td class="px-6 py-4 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-500/10 dark:text-amber-500">
+                                            Pending
+                                        </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<footer class="mt-12 mb-6 text-center text-xs text-slate-400 dark:text-slate-600">
+                © 2023 Pudak Servo Trainer Systems. All rights reserved.
+            </footer>
+</div>
+</main>
+</div>
+</body></html>
